@@ -2,6 +2,7 @@
 .tmp/*
 dist/*
 types/*
+functions/lib/*
 /src/site/content/en/patterns/**
 /src/site/content/en/third_party/**
 /src/site/content/en/guidelines/**
