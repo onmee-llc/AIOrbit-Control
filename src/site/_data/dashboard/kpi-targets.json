@@ -1,0 +1,25 @@
+{
+  "monthly": {
+    "gearpickle": {
+      "traffic": 50000,
+      "revenue": 15000,
+      "conversionRate": 2.5,
+      "pinterestEngagement": 10000,
+      "roas": 4.0
+    },
+    "tssaudio": {
+      "traffic": 30000,
+      "revenue": 8000,
+      "conversionRate": 2.0,
+      "pinterestEngagement": 5000,
+      "roas": 3.5
+    },
+    "onmee": {
+      "traffic": 20000,
+      "revenue": 5000,
+      "conversionRate": 1.8,
+      "pinterestEngagement": 3000,
+      "roas": 3.0
+    }
+  }
+}

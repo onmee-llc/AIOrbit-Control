@@ -1,0 +1,21 @@
+---
+layout: base
+---
+{# AIOrbit Control — Dashboard Layout #}
+{# Extends base.njk with sidebar + topbar dashboard shell #}
+
+<div class="dashboard-shell">
+  {# Sidebar Navigation #}
+  {% include 'partials/dashboard-nav.njk' %}
+
+  {# Main Content Area #}
+  <div class="dashboard-main">
+    {# Top Bar #}
+    {% include 'partials/dashboard-topbar.njk' %}
+
+    {# Page Content #}
+    <main id="main" class="dashboard-content">
+      {{ content | safe }}
+    </main>
+  </div>
+</div>

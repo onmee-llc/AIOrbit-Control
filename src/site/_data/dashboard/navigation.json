@@ -1,0 +1,62 @@
+{
+  "main": [
+    {
+      "label": "Command Center",
+      "url": "/dashboard/",
+      "icon": "dashboard",
+      "id": "nav-overview"
+    },
+    {
+      "label": "AI Agents",
+      "icon": "agents",
+      "id": "nav-agents",
+      "children": [
+        { "label": "All Agents", "url": "/dashboard/agents/", "id": "nav-agents-all" },
+        { "label": "GearPickle", "url": "/dashboard/sites/gearpickle/", "id": "nav-gearpickle" },
+        { "label": "TSS Audio", "url": "/dashboard/sites/tssaudio/", "id": "nav-tssaudio" },
+        { "label": "Onmee", "url": "/dashboard/sites/onmee/", "id": "nav-onmee" }
+      ]
+    },
+    {
+      "label": "Insights",
+      "icon": "insights",
+      "id": "nav-insights",
+      "children": [
+        { "label": "AI Analysis", "url": "/dashboard/insights/", "id": "nav-analysis" },
+        { "label": "Cross-Site Compare", "url": "/dashboard/insights/compare/", "id": "nav-compare" }
+      ]
+    },
+    {
+      "label": "Goals",
+      "url": "/dashboard/goals/",
+      "icon": "goals",
+      "id": "nav-goals"
+    },
+    {
+      "label": "Workflows",
+      "url": "/dashboard/workflows/",
+      "icon": "workflows",
+      "id": "nav-workflows"
+    },
+    {
+      "label": "Reports & Alerts",
+      "url": "/dashboard/reports/",
+      "icon": "reports",
+      "id": "nav-reports"
+    },
+    {
+      "label": "Platforms",
+      "url": "/dashboard/sites/",
+      "icon": "sites",
+      "id": "nav-sites"
+    }
+  ],
+  "bottom": [
+    {
+      "label": "Settings",
+      "url": "/dashboard/settings/",
+      "icon": "settings",
+      "id": "nav-settings"
+    }
+  ]
+}

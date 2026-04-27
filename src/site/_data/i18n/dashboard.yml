@@ -1,0 +1,42 @@
+dashboard:
+  nav:
+    command_center: Command Center
+    agents: AI Agents
+    platforms: Platforms
+    insights: Insights
+    goals: Goals
+    workflows: Workflows
+    reports: Reports & Alerts
+    settings: Settings
+  topbar:
+    all_platforms: All Platforms
+    alerts: View alerts
+  agent:
+    status: Agent Status
+    plan: Agent Plan
+    execution_history: Execution History
+    active: Agent Active
+  insights:
+    top_insights: Top Insights
+    recommendations: Recommended Actions
+    swot: SWOT Analysis
+    ai_analysis: AI Analysis
+    cross_site: Cross-Site Compare
+    powered_by: Powered by Gemini
+  goals:
+    title: Goal Progress
+    manage: Manage goals
+  health:
+    healthy: Healthy
+    degraded: Degraded
+    down: Down
+  external:
+    open_ga4: Open in GA4
+    open_pinterest: Open Pinterest
+    open_gsc: Open GSC
+  empty:
+    no_data: No data available
+    no_insights: No AI insights yet
+    no_goals: No goals configured
+  loading:
+    loading: Loading...

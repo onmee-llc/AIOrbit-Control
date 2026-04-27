@@ -1,0 +1,31 @@
+{
+  "sites": [
+    {
+      "id": "gearpickle",
+      "name": "GearPickle",
+      "url": "https://gearpickle.com",
+      "ga4PropertyId": "",
+      "pinterestAccountId": "",
+      "status": "healthy",
+      "description": "E-commerce platform for US market"
+    },
+    {
+      "id": "tssaudio",
+      "name": "TSS Audio",
+      "url": "https://tssaudio.vn",
+      "ga4PropertyId": "",
+      "pinterestAccountId": "",
+      "status": "healthy",
+      "description": "Audio equipment e-commerce for Vietnam market"
+    },
+    {
+      "id": "onmee",
+      "name": "Onmee",
+      "url": "https://onmee.vn",
+      "ga4PropertyId": "",
+      "pinterestAccountId": "",
+      "status": "healthy",
+      "description": "E-commerce platform for Vietnam market"
+    }
+  ]
+}

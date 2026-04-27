@@ -1,0 +1,37 @@
+/*
+ * Copyright 2024 Onmee LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * Format a number for dashboard display.
+ * - Under 1,000: plain number (e.g. 842)
+ * - 1,000–999,999: comma-separated (e.g. 12,345)
+ * - 1M+: abbreviated (e.g. 1.2M)
+ * @param {number} value
+ * @returns {string}
+ */
+function formatNumber(value) {
+  if (value === null || value === undefined || isNaN(value)) return '—';
+  const num = Number(value);
+  if (num >= 1_000_000) {
+    return (num / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
+  }
+  if (num >= 1_000) {
+    return num.toLocaleString('en-US');
+  }
+  return String(num);
+}
+
+module.exports = formatNumber;
