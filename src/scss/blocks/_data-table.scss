@@ -1,0 +1,51 @@
+// ============================================================================
+// AIOrbit Control — Data Table
+// ============================================================================
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--ao-border);
+  }
+
+  th {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ao-text-muted);
+    background: var(--ao-surface-1);
+  }
+
+  td {
+    font-size: get-size('size-0');
+    color: var(--ao-text-primary);
+  }
+
+  tbody tr {
+    transition: background $global-transition-base;
+
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+  }
+}
+
+.comparison-grid {
+  margin-bottom: get-space('size-1');
+  overflow-x: auto;
+}

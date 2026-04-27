@@ -1,0 +1,118 @@
+// ============================================================================
+// AIOrbit Control — Insight Card
+// ============================================================================
+
+.insight-card {
+  padding: 1rem;
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  border-left: 3px solid var(--ao-text-muted);
+  cursor: pointer;
+  transition: border-color $global-transition-base, box-shadow $global-transition-base;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &--healthy { border-left-color: var(--ao-status-healthy); }
+  &--warning { border-left-color: var(--ao-status-warning); }
+  &--critical { border-left-color: var(--ao-status-critical); }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__icon {
+    font-size: get-size('size-2');
+    line-height: 1;
+  }
+
+  &__title-group {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__type {
+    font-size: 0.6875rem;
+    color: var(--ao-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__score {
+    text-align: center;
+    min-width: 2.5rem;
+  }
+
+  &__score-value {
+    display: block;
+    font-size: get-size('size-1');
+    font-weight: map-get($gorko-font-weights, 'bold');
+    color: var(--ao-primary-accent);
+  }
+
+  &__score-label {
+    font-size: 0.625rem;
+    color: var(--ao-text-muted);
+    text-transform: uppercase;
+  }
+
+  &__summary {
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--ao-text-secondary);
+    line-height: 1.5;
+  }
+
+  &__details {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--ao-border);
+    font-size: 0.8125rem;
+    color: var(--ao-text-secondary);
+    line-height: 1.5;
+
+    p { margin: 0 0 0.5rem; }
+  }
+
+  &__metric {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    background: var(--ao-surface-1);
+    border-radius: $global-radius-base;
+    font-size: get-size('size-0');
+    color: var(--ao-primary-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  &__actions {
+    margin: 0.5rem 0 0;
+    padding-left: $global-gutter-narrow;
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.8125rem;
+      color: var(--ao-text-secondary);
+    }
+  }
+}
+
+// Insight grid layout
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.75rem;
+}

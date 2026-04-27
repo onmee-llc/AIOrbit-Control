@@ -1,0 +1,105 @@
+// ============================================================================
+// AIOrbit Control — Loading Skeleton & Empty State
+// ============================================================================
+
+// Skeleton pulse
+.loading-skeleton,
+.kpi-card__skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ao-surface-2) 25%,
+    var(--ao-surface-3) 50%,
+    var(--ao-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: $global-radius-base;
+}
+
+.kpi-card__skeleton {
+  display: block;
+  height: 2rem;
+  width: 60%;
+
+  &--sm {
+    height: 0.875rem;
+    width: 40%;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: get-space('size-2') $global-gutter-narrow;
+  text-align: center;
+  color: var(--ao-text-muted);
+
+  &__icon {
+    font-size: get-size('size-4');
+    margin-bottom: 0.75rem;
+    opacity: 0.5;
+  }
+
+  &__message {
+    font-size: get-size('size-1');
+    max-width: 24rem;
+  }
+}
+
+// KPI Card progress bar
+.kpi-card__progress {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kpi-card__progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--ao-surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.kpi-card__progress-fill {
+  height: 100%;
+  background: var(--ao-gradient-brand);
+  border-radius: 2px;
+  transition: width $global-transition-fade;
+}
+
+.kpi-card__progress-label {
+  font-size: 0.6875rem;
+  color: var(--ao-text-muted);
+  white-space: nowrap;
+}
+
+// Site health uptime
+.site-health-card__uptime {
+  display: block;
+  font-size: get-size('size-0');
+  color: var(--ao-text-muted);
+  margin-top: 0.125rem;
+}
+
+.site-health-card__checked {
+  margin-left: auto;
+}
+
+.site-health-card__checked-label {
+  font-size: 0.6875rem;
+  color: var(--ao-text-muted);
+}

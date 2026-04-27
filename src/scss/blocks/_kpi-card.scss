@@ -1,0 +1,107 @@
+// ============================================================================
+// AIOrbit Control — KPI Card
+// Uses $global-radius-large, $global-transition-base from _tokens.scss
+// Uses get-size() from Gorko for font sizes
+// ============================================================================
+
+.kpi-card {
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  padding: $global-gutter-narrow;
+  transition: border-color $global-transition-base, box-shadow $global-transition-base;
+
+  &:hover {
+    border-color: var(--ao-accent-cyan);
+    box-shadow: 0 0 20px var(--ao-glow-cyan);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  &__label {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: $global-radius-large;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: get-size('base');
+
+    &--traffic { background: rgba(0, 240, 255, 0.15); color: var(--ao-accent-cyan); }
+    &--revenue { background: rgba(16, 185, 129, 0.15); color: var(--ao-status-healthy); }
+    &--engagement { background: rgba(139, 92, 246, 0.15); color: var(--ao-accent-purple); }
+    &--conversion { background: rgba(245, 158, 11, 0.15); color: var(--ao-status-warning); }
+    &--roas { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
+  }
+
+  &__value {
+    font-size: get-size('size-3');
+    font-weight: map-get($gorko-font-weights, 'bold');
+    color: var(--ao-text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__change {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &--up {
+      color: var(--ao-status-healthy);
+
+      &::before { content: "↑"; }
+    }
+
+    &--down {
+      color: var(--ao-status-critical);
+
+      &::before { content: "↓"; }
+    }
+
+    &--flat {
+      color: var(--ao-text-muted);
+
+      &::before { content: "→"; }
+    }
+  }
+
+  &__period {
+    font-size: 0.6875rem;
+    color: var(--ao-text-muted);
+  }
+
+  &__sparkline {
+    height: 40px;
+    margin-top: 0.5rem;
+  }
+}
+
+// KPI Grid layout
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: get-space('size-1');
+}

@@ -1,0 +1,114 @@
+// ============================================================================
+// AIOrbit Control — Alert Banner
+// ============================================================================
+
+.alert-banner {
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  margin-bottom: 1rem;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background: rgba(239, 68, 68, 0.08);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__count {
+    font-size: 0.8125rem;
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-status-critical);
+  }
+
+  &__toggle {
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid var(--ao-border);
+    transition: background $global-transition-base;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: var(--ao-surface-1); }
+
+    &--critical { border-left: 3px solid var(--ao-status-critical); }
+    &--warning  { border-left: 3px solid var(--ao-status-warning); }
+    &--info     { border-left: 3px solid var(--ao-primary-accent); }
+  }
+
+  &__icon {
+    font-size: get-size('size-0');
+    line-height: 1;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__message {
+    display: block;
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  &__btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ao-border);
+    border-radius: $global-radius-base;
+    background: transparent;
+    color: var(--ao-text-muted);
+    font-size: get-size('size-0');
+    cursor: pointer;
+    transition: color $global-transition-base, background $global-transition-base;
+
+    &--ack:hover {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--ao-status-healthy);
+      border-color: var(--ao-status-healthy);
+    }
+
+    &--resolve:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--ao-status-critical);
+      border-color: var(--ao-status-critical);
+    }
+  }
+}

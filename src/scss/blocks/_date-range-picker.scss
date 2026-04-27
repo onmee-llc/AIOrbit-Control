@@ -1,0 +1,83 @@
+// ============================================================================
+// AIOrbit Control — Date Range Picker
+// ============================================================================
+
+.date-range-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  &__presets {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--ao-surface-2);
+    border-radius: $global-radius-large;
+    padding: $global-radius-base;
+  }
+
+  &__btn {
+    padding: 0.375rem 0.75rem;
+    border: none;
+    border-radius: $global-radius-base;
+    background: transparent;
+    color: var(--ao-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: map-get($gorko-font-weights, 'medium');
+    cursor: pointer;
+    transition: background $global-transition-base, color $global-transition-base;
+
+    &:hover {
+      color: var(--ao-text-primary);
+      background: var(--ao-surface-3);
+    }
+
+    &.is-active {
+      background: var(--ao-primary-accent);
+      color: var(--ao-surface-0);
+    }
+  }
+
+  &__custom {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__input {
+    padding: 0.375rem 0.625rem;
+    background: var(--ao-surface-2);
+    border: 1px solid var(--ao-border);
+    border-radius: $global-radius-base;
+    color: var(--ao-text-primary);
+    font-size: 0.8125rem;
+    // sass-lint:disable no-misspelled-properties
+    color-scheme: dark;
+    // sass-lint:enable no-misspelled-properties
+
+    &:focus {
+      outline: none;
+      border-color: var(--ao-primary-accent);
+    }
+  }
+
+  &__separator {
+    color: var(--ao-text-muted);
+    font-size: get-size('size-0');
+  }
+
+  &__apply {
+    padding: 0.375rem 0.75rem;
+    background: var(--ao-primary-accent);
+    border: none;
+    border-radius: $global-radius-base;
+    color: var(--ao-surface-0);
+    font-size: 0.8125rem;
+    font-weight: map-get($gorko-font-weights, 'medium');
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

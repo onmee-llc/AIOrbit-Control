@@ -1,0 +1,165 @@
+// ============================================================================
+// AIOrbit Control — Agent Plan Viewer
+// ============================================================================
+
+.agent-plan {
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  padding: $global-gutter-narrow;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__name {
+    font-size: get-size('base');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    margin: 0;
+  }
+
+  &__version {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    padding: 0.125rem 0.5rem;
+    border-radius: $global-radius-large;
+    background: var(--ao-surface-3);
+    color: var(--ao-text-secondary);
+  }
+
+  &__status {
+    font-size: 0.8125rem;
+    color: var(--ao-text-secondary);
+    text-transform: capitalize;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__btn {
+    padding: 0.375rem 0.75rem;
+    background: var(--ao-surface-3);
+    border: 1px solid var(--ao-border);
+    border-radius: $global-radius-base;
+    color: var(--ao-text-primary);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background $global-transition-base;
+
+    &:hover {
+      background: var(--ao-primary-accent);
+      color: var(--ao-surface-0);
+      border-color: var(--ao-primary-accent);
+    }
+  }
+
+  &__description {
+    font-size: get-size('size-0');
+    color: var(--ao-text-secondary);
+    margin: 0 0 1rem;
+    line-height: 1.5;
+  }
+
+  &__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+  }
+
+  &__keyword {
+    padding: 0.25rem 0.625rem;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 20px;
+    font-size: get-size('size-0');
+    color: var(--ao-primary-accent);
+  }
+
+  &__section-title {
+    font-size: 0.8125rem;
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.75rem;
+  }
+
+  &__metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+  }
+
+  &__metric {
+    background: var(--ao-surface-1);
+    border-radius: $global-radius-large;
+    padding: 0.75rem;
+  }
+
+  &__metric-label {
+    display: block;
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: capitalize;
+  }
+
+  &__metric-value {
+    display: block;
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  &__metric-bar {
+    height: 4px;
+    background: var(--ao-surface-3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  &__metric-fill {
+    height: 100%;
+    background: var(--ao-primary-accent);
+    border-radius: 2px;
+    transition: width $global-transition-base;
+  }
+
+  &__schedule {
+    margin-top: 1rem;
+  }
+
+  &__schedule-info {
+    display: flex;
+    gap: get-space('size-1');
+    font-size: 0.8125rem;
+    color: var(--ao-text-secondary);
+
+    strong {
+      color: var(--ao-text-primary);
+    }
+  }
+}
+
+// Agent plan list grid
+.agent-plan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}

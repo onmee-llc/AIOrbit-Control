@@ -1,0 +1,169 @@
+// ============================================================================
+// AIOrbit Control — Workflow Status Card + Job Timeline
+// ============================================================================
+
+.workflow-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  border-left: 3px solid var(--ao-text-muted);
+  transition: border-color $global-transition-base;
+
+  &--healthy { border-left-color: var(--ao-status-healthy); }
+  &--critical { border-left-color: var(--ao-status-critical); }
+  &--warning { border-left-color: var(--ao-status-warning); }
+
+  &__icon {
+    font-size: get-size('size-2');
+    line-height: 1;
+  }
+
+  &__info {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__number {
+    font-weight: map-get($gorko-font-weights, 'regular');
+    color: var(--ao-text-muted);
+    margin-left: 0.25rem;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+    margin-top: 0.125rem;
+  }
+
+  &__branch {
+    color: var(--ao-primary-accent);
+    font-weight: map-get($gorko-font-weights, 'medium');
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--ao-text-secondary);
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  &__link {
+    font-size: get-size('base');
+    color: var(--ao-text-muted);
+    text-decoration: none;
+    padding: 0.25rem;
+    border-radius: $global-radius-base;
+    transition: color $global-transition-base;
+
+    &:hover {
+      color: var(--ao-primary-accent);
+    }
+  }
+}
+
+// Workflow list
+.workflow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+// ============================================================================
+// Job Timeline
+// ============================================================================
+
+.job-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__job {
+    background: var(--ao-surface-2);
+    border: 1px solid var(--ao-border);
+    border-radius: $global-radius-large;
+    overflow: hidden;
+
+    &--healthy { border-color: rgba(16, 185, 129, 0.2); }
+    &--critical { border-color: rgba(239, 68, 68, 0.2); }
+  }
+
+  &__job-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--ao-surface-1);
+  }
+
+  &__job-icon {
+    font-size: get-size('base');
+    line-height: 1;
+  }
+
+  &__job-name {
+    flex: 1;
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+  }
+
+  &__job-duration {
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+  }
+
+  &__steps {
+    padding: 0.5rem 1rem 0.75rem;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--ao-border);
+    font-size: 0.8125rem;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  &__step-num {
+    font-size: 0.6875rem;
+    color: var(--ao-text-muted);
+    min-width: $global-gutter-narrow;
+    text-align: right;
+  }
+
+  &__step-icon {
+    font-size: get-size('size-0');
+    line-height: 1;
+  }
+
+  &__step-name {
+    flex: 1;
+    color: var(--ao-text-secondary);
+  }
+
+  &__step-duration {
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+  }
+}

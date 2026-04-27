@@ -1,0 +1,139 @@
+// ============================================================================
+// AIOrbit Control — Mobile Responsiveness
+// ============================================================================
+
+// Tablet breakpoint
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .site-health-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gauge-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+// Mobile breakpoint
+@media (max-width: 640px) {
+  .dashboard-overview {
+    &__toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    &__section {
+      margin-bottom: $global-gutter-narrow;
+    }
+
+    &__section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  }
+
+  // KPI cards stack
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .kpi-card {
+    padding: 0.75rem;
+
+    &__value { font-size: get-size('size-2'); }
+    &__label { font-size: 0.6875rem; }
+  }
+
+  // Charts
+  .chart-container__wrap {
+    height: 220px;
+  }
+
+  // Data table horizontal scroll
+  .data-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    table { min-width: 600px; }
+  }
+
+  // Date range picker
+  .date-range-picker {
+    flex-wrap: wrap;
+
+    &__presets { order: 1; width: 100%; }
+    &__custom { order: 2; width: 100%; }
+  }
+
+  // SWOT grid
+  .swot-panel__grid {
+    grid-template-columns: 1fr;
+  }
+
+  // Workflow cards
+  .workflow-card {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+
+    &__status { grid-column: 1 / -1; }
+    &__link { grid-column: 1 / -1; justify-self: end; }
+  }
+
+  // Agent plan
+  .agent-plan__metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  // Alert banner
+  .alert-banner__item {
+    flex-wrap: wrap;
+
+    .alert-banner__content { flex-basis: calc(100% - 4rem); }
+    .alert-banner__actions { margin-left: auto; }
+  }
+
+  // Settings
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-actions {
+    flex-direction: column;
+
+    .settings-btn { width: 100%; text-align: center; }
+  }
+
+  // Report toolbar
+  .dashboard-overview__toolbar {
+    select, button { width: 100%; }
+  }
+
+  // Gauge chart
+  .gauge-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .gauge-chart {
+    padding: 0.75rem;
+
+    &__ring {
+      width: 90px;
+      height: 90px;
+    }
+
+    &__pct { font-size: get-size('base'); }
+    &__label { font-size: get-size('size-0'); }
+  }
+}

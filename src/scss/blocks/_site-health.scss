@@ -1,0 +1,119 @@
+// ============================================================================
+// AIOrbit Control — Site Health Card
+// ============================================================================
+
+.site-health-card {
+  background: var(--ao-surface-2);
+  border: 1px solid var(--ao-border);
+  border-radius: $global-radius-large;
+  padding: $global-gutter-narrow;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color $global-transition-base, box-shadow $global-transition-base;
+
+  &:hover {
+    border-color: var(--ao-accent-cyan);
+    box-shadow: 0 0 16px var(--ao-glow-cyan);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: $global-radius-large;
+    background: var(--ao-surface-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: get-size('size-1');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    color: var(--ao-text-primary);
+    margin-bottom: 0.125rem;
+  }
+
+  &__url {
+    font-size: get-size('size-0');
+    color: var(--ao-text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ao-accent-cyan);
+    }
+  }
+
+  &__status {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
+
+// Status indicator dot
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--healthy {
+    background: var(--ao-status-healthy);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    animation: pulse-healthy 2s ease-in-out infinite;
+  }
+
+  &--warning {
+    background: var(--ao-status-warning);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+    animation: pulse-warning 1.5s ease-in-out infinite;
+  }
+
+  &--critical {
+    background: var(--ao-status-critical);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+    animation: pulse-critical 1s ease-in-out infinite;
+  }
+
+  &__label {
+    font-size: get-size('size-0');
+    font-weight: map-get($gorko-font-weights, 'medium');
+    text-transform: capitalize;
+  }
+}
+
+@keyframes pulse-healthy {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes pulse-warning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulse-critical {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+// Site health grid
+.site-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: get-space('size-1');
+}
