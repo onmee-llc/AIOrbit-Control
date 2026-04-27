@@ -62,6 +62,46 @@ const initialState = {
   eventDays: [],
   activeEventDay: null, // livestream shown for this day
   gtmScriptLoaded: false,
+
+  // =========================================================================
+  // AIOrbit Control — Dashboard State
+  // =========================================================================
+
+  // Currently selected platform filter
+  activeSiteId: 'all', // 'all' | 'gearpickle' | 'tssaudio' | 'onmee'
+
+  // Date range filter for analytics
+  dateRange: {start: null, end: null, preset: 'last30days'},
+
+  // KPI data cache (fetched from API)
+  kpiData: null,
+  kpiLoading: false,
+
+  // Site health status map
+  siteHealthMap: {}, // { gearpickle: 'healthy', tssaudio: 'warning', ... }
+
+  // Analytics time-series data per site
+  analyticsData: {}, // { gearpickle: [...], tssaudio: [...] }
+  analyticsLoading: false,
+
+  // Pinterest data per site
+  pinterestData: {}, // { gearpickle: [...] }
+  pinterestLoading: false,
+
+  // Agent plans cache
+  agentPlans: {}, // { planId: planObject }
+  agentPlansLoading: false,
+
+  // Workflow runs
+  workflowRuns: [],
+  workflowRunsLoading: false,
+
+  // Active alerts list
+  alerts: [],
+  alertsLoading: false,
+
+  // Dashboard sidebar open state (mobile)
+  dashboardNavOpen: false,
 };
 
 let store;

@@ -1,4 +1,4 @@
-name: Deploy to Firebase Hosting
+name: Deploy AIOrbit Control to Firebase
 
 on:
   push:
@@ -30,6 +30,6 @@ jobs:
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: dailymastery
+          projectId: aiorbit-control
           channelId: live
-          target: 180daysenglish
+          target: aiorbit

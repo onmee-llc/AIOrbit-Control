@@ -37,6 +37,43 @@ $global-prose-element-max-width: min(50rem, 100%);
 /// Core CSS that is applicable to every page
 /// https://cube.fyi/css.html
 
+// ============================================================================
+// AIOrbit Control — Brand Design Tokens (scoped to dashboard shell)
+// Tokens are scoped to `.dashboard-shell` to avoid polluting global styles.
+// Uses $global-transition-* and $global-radius-* from _tokens.scss where possible.
+// ============================================================================
+.dashboard-shell {
+  // Primary palette
+  --ao-primary-bg: #0A1428;
+  --ao-accent-cyan: #00F0FF;
+  --ao-accent-cyan-dim: rgba(0, 240, 255, 0.12);
+  --ao-accent-purple: #8B5CF6;
+  --ao-accent-violet: #A855F7;
+  --ao-gradient-accent: linear-gradient(135deg, #8B5CF6, #A855F7);
+  --ao-gradient-brand: linear-gradient(135deg, #00F0FF, #8B5CF6);
+
+  // Surfaces
+  --ao-surface-0: #050B18;
+  --ao-surface-1: #0A1428;
+  --ao-surface-2: #111D35;
+  --ao-surface-3: #1A2744;
+  --ao-border: rgba(255, 255, 255, 0.08);
+
+  // Text
+  --ao-text-primary: #FFFFFF;
+  --ao-text-secondary: #94A3B8;
+  --ao-text-muted: #64748B;
+
+  // Status (mapped to web.dev state-* tokens for consistency)
+  --ao-status-healthy: #10B981;
+  --ao-status-warning: #F59E0B;
+  --ao-status-critical: #EF4444;
+
+  // Glow effects
+  --ao-glow-cyan: rgba(0, 240, 255, 0.25);
+  --ao-glow-purple: rgba(139, 92, 246, 0.25);
+}
+
 body {
   font-size: get-size('size-1');
   display: flex;
@@ -768,6 +805,22 @@ video,
 @import 'blocks/tooltip';
 @import 'blocks/widget';
 
+/// DASHBOARD BLOCKS (AIOrbit Control)
+@import 'blocks/dashboard';
+@import 'blocks/kpi-card';
+@import 'blocks/site-health';
+@import 'blocks/chart-container';
+@import 'blocks/data-table';
+@import 'blocks/date-range-picker';
+@import 'blocks/loading-states';
+@import 'blocks/agent-plan';
+@import 'blocks/execution-log';
+@import 'blocks/workflow-status';
+@import 'blocks/insight-card';
+@import 'blocks/gauge';
+@import 'blocks/alert-banner';
+@import 'blocks/settings';
+
 
 /// WEB COMPONENTS
 @import 'web-components/web-assessment';
@@ -805,6 +858,11 @@ video,
 @import 'pages/collection';
 @import 'pages/pattern';
 @import 'pages/spaces';
+
+/// DASHBOARD PAGES (AIOrbit Control)
+@import 'pages/dashboard-overview';
+@import 'pages/insights';
+@import 'pages/dashboard-responsive';
 
 // Import unresolved states for lit-elements
 @import 'unresolved';

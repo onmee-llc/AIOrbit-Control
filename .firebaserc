@@ -1,11 +1,11 @@
 {
   "projects": {
-    "default": "dailymastery"
+    "default": "aiorbit-control"
   },
   "targets": {
-    "dailymastery": {
+    "aiorbit-control": {
       "hosting": {
-        "180daysenglish": ["180daysenglish"]
+        "aiorbit": ["aiorbitcontrol"]
       }
     }
   }

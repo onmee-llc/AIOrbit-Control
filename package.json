@@ -1,6 +1,6 @@
 {
-  "name": "onmee.vn",
-  "version": "3.0.0",
+  "name": "aiorbitcontrol.web.app",
+  "version": "1.0.0",
   "scripts": {
     "algolia": "node ./run-algolia.js",
     "build": "npm-run-all clean gulp ignore rollup eleventy gulp:default-locale firebase-config",
@@ -71,6 +71,8 @@
     "algoliasearch": "^4.8.6",
     "autoprefixer": "^9.6.1",
     "chalk": "^2.4.2",
+    "chart.js": "^4.5.1",
+    "chartjs-adapter-luxon": "^1.3.1",
     "cheerio": "^1.0.0-rc.3",
     "common-tags": "^1.8.0",
     "csso": "^4.2.0",

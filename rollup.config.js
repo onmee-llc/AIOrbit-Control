@@ -51,6 +51,7 @@ const devConfig = {
     './src/lib/lesson-calendar.js',
     './src/lib/learn-filter.js',
     './src/lib/study-toolbox.js',
+    './src/lib/dashboard.js',
   ],
   output: {
     dir: 'dist/js',
@@ -69,6 +70,7 @@ const productionConfig = {
     './src/lib/lesson-calendar.js',
     './src/lib/learn-filter.js',
     './src/lib/study-toolbox.js',
+    './src/lib/dashboard.js',
   ],
   output: {
     dir: 'dist/js',

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019 Google LLC
+ * Copyright 2024 Onmee LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,21 +23,45 @@ module.exports = {
   isProd: () => process.env.ELEVENTY_ENV === 'prod',
   percy: process.env.PERCY || false,
   contentDir: path.join('src/site/content/', process.env.ELEVENTY_LANG || ''),
-  title: 'onmee.vn',
-  titleVariation: 'Home',
+  title: 'AIOrbit Control',
+  titleVariation: 'Dashboard',
+  tagline: 'Central Command for Agentic AI Marketing Workflows',
   defaultLocale: locale.defaultLocale,
-  url: 'https://onmee.vn',
+  url: 'https://aiorbitcontrol.web.app',
   buildDate: new Date(),
-  repo: 'https://github.com/onmee-vn/web',
-  subscribe: 'https://onmee.vn/newsletter',
+  repo: 'https://github.com/onmee-llc/AIOrbit-Control',
+  subscribe: '',
   subscribeForm: '',
-  thumbnail: 'image/FNkVSAX8UDTTQWQkKftSgGe9clO2/uZ3hQS2EPrA9csOgkoXI.png',
+  thumbnail: '',
   isBannerEnabled: false,
   banner: '',
   paginationCount: PAGINATION_COUNT,
-  imgixDomain: 'onmee-vn.imgix.net',
-  bucket: 'onmee-vn-uploads',
+  imgixDomain: 'aiorbit-control.imgix.net',
+  bucket: '',
   gitlocalize: '',
+
+  // Monitored platforms
+  platforms: [
+    {
+      id: 'gearpickle',
+      name: 'GearPickle',
+      url: 'https://gearpickle.com',
+      icon: '/images/dashboard/icon-gearpickle.svg',
+    },
+    {
+      id: 'tssaudio',
+      name: 'TSS Audio',
+      url: 'https://tssaudio.vn',
+      icon: '/images/dashboard/icon-tssaudio.svg',
+    },
+    {
+      id: 'onmee',
+      name: 'Onmee',
+      url: 'https://onmee.vn',
+      icon: '/images/dashboard/icon-onmee.svg',
+    },
+  ],
+
   analytics: {
     ids: {
       gtm: '',
@@ -47,20 +71,20 @@ module.exports = {
   firebase: {
     prod: {
       apiKey: '',
-      authDomain: 'auth.onmee.vn',
+      authDomain: 'aiorbit-control.firebaseapp.com',
       databaseURL: '',
-      projectId: 'onmee-vn-production',
-      storageBucket: 'onmee-vn-production.appspot.com',
+      projectId: 'aiorbit-control',
+      storageBucket: 'aiorbit-control.appspot.com',
       messagingSenderId: '',
       appId: '',
       measurementId: '',
     },
     staging: {
       apiKey: '',
-      authDomain: 'onmee-vn-staging.firebaseapp.com',
+      authDomain: 'aiorbit-control-staging.firebaseapp.com',
       databaseURL: '',
-      projectId: 'onmee-vn-staging',
-      storageBucket: 'onmee-vn-staging.appspot.com',
+      projectId: 'aiorbit-control-staging',
+      storageBucket: 'aiorbit-control-staging.appspot.com',
       messagingSenderId: '',
       appId: '',
     },

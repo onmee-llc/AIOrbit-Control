@@ -1,126 +1,273 @@
-# web.dev [Archived]
+# 🛰️ AIOrbit Control
 
-**Note:** This site is migrated to a new platform and this repository is available in a read-only mode. **We will not be merging new pull requests**. Please raise content issues in the new [issue tracker](https://issuetracker.google.com/issues/new?component=1400680&pli=1&template=1857359).
+**Central Command for Agentic AI Marketing Workflows**
 
-web.dev is the ultimate resource for developers of all backgrounds to learn,
-create, and solve on the web. It's meant to not only educate developers, but
-help them apply what they've learned to any site they work on, be it personal or
-business.
+AIOrbit Control is the intelligent central hub that monitors, analyzes, and
+optimizes AI Marketing Agents across multiple e-commerce platforms. It provides
+real-time visibility, performance evaluation, and automated insights to ensure
+your AI agents run at maximum efficiency.
 
------
-# [Archived README]
+> **Brand Personality**: Futuristic, precise, intelligent, reliable, data-driven
+>
+> **Visual Style**: Sci-fi dashboard with orbital/circular motifs, neon glow effects,
+> clean data visualizations, minimalistic UI
 
-## Building the site 🏗
+---
 
-You'll need a recent version of [Node](https://nodejs.org/): v14 (LTS) or higher.
-To check your node version run `node -v` in your terminal.
+## Monitored Platforms
 
-If you don't have node, or if you need to upgrade, we recommend using the [Node
-Version Manager (nvm)](https://github.com/nvm-sh/nvm).
+| Platform | URL | Market |
+|---|---|---|
+| **GearPickle** | [gearpickle.com](https://gearpickle.com) | US e-commerce |
+| **TSS Audio** | [tssaudio.vn](https://tssaudio.vn) | Vietnam audio e-commerce |
+| **Onmee** | [onmee.vn](https://onmee.vn) | Vietnam e-commerce |
 
-### Clone the repo
+---
 
-```bash
-git clone https://github.com/onmee-llc/english-180-days.git
+## Core Features
+
+| # | Feature | Route | Status |
+|---|---|---|---|
+| 1 | **Overview Dashboard** — Global KPIs, cross-site comparison, health status | `/dashboard/` | 🔲 Phase 1 |
+| 2 | **Site-Specific Monitoring** — GA4 metrics, Pinterest analytics, trends | `/dashboard/sites/[id]/` | 🔲 Phase 2 |
+| 3 | **AI Agent Plan Management** — Plans, version history, execution logs | `/dashboard/agents/` | 🔲 Phase 3 |
+| 4 | **Performance Analysis & AI Insights** — LLM-powered evaluation (Gemini) | `/dashboard/insights/` | 🔲 Phase 4 |
+| 5 | **Goal & Progress Tracking** — KPI targets, gauges, forecast lines | `/dashboard/goals/` | 🔲 Phase 4 |
+| 6 | **Cross-Site Intelligence** — Comparative analysis, anomaly detection | `/dashboard/insights/compare/` | 🔲 Phase 4 |
+| 7 | **Agentic Workflow Monitoring** — GitHub Actions status, sync jobs | `/dashboard/workflows/` | 🔲 Phase 3 |
+| 8 | **Reports & Alerts** — Automated reports, real-time notifications | `/dashboard/reports/` | 🔲 Phase 5 |
+| 9 | **Admin & Settings** — Auth, API keys, LLM prompt templates | `/dashboard/settings/` | 🔲 Phase 5 |
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| **SSG** | Eleventy (11ty) v1 | Static site generation |
+| **Templates** | Nunjucks (`.njk`) | Page layouts and partials |
+| **Components** | Lit Web Components | Interactive UI components |
+| **Styles** | SCSS + Gorko (CUBE CSS) | Design tokens + utility classes |
+| **Charts** | Chart.js | Data visualizations |
+| **JS Bundling** | Rollup | ES module bundling |
+| **Build** | Gulp | Asset pipeline (SCSS, fonts, images) |
+| **State** | Unistore | Client-side state management |
+| **Backend** | Firebase Cloud Functions | API proxy (GA4, Pinterest, Gemini) |
+| **Database** | Firebase Firestore | Analytics snapshots, plans, insights |
+| **AI/LLM** | Google Gemini | Performance analysis, recommendations |
+| **Auth** | Firebase Auth | User authentication |
+| **Hosting** | Firebase Hosting | Static site deployment |
+| **CI/CD** | GitHub Actions | Build, test, deploy pipeline |
+
+---
+
+## Architecture
+
+### Layout Chain
+
+```text
+base.njk          →  HTML shell (<head>, <body>)
+  └── dashboard.njk  →  Dashboard shell (sidebar + topbar + content area)
+       └── dashboard/*.md  →  Feature pages (overview, sites, agents, etc.)
 ```
 
-### Change directory into the folder created
+### Data Flow
 
-```bash
-cd english-180-days
+```text
+External APIs (GA4, Pinterest, GitHub Actions)
+  ↓
+Firebase Cloud Functions (cron sync + HTTP proxy)
+  ↓
+Firebase Firestore (analytics snapshots, plans, insights)
+  ↓
+Client-side JS (fetch → Unistore → Lit Web Components → Chart.js)
 ```
 
-### Install dependencies
+### Design Tokens (CSS Custom Properties)
+
+All AIOrbit brand tokens are prefixed with `--ao-`:
+
+| Token | Value | Usage |
+|---|---|---|
+| `--ao-primary-bg` | `#0A1428` | Deep navy background |
+| `--ao-accent-cyan` | `#00F0FF` | Electric cyan accent |
+| `--ao-accent-purple` | `#8B5CF6` | Purple accent |
+| `--ao-accent-violet` | `#A855F7` | Violet gradient end |
+| `--ao-surface-0` to `--ao-surface-3` | Dark grays | Surface hierarchy |
+| `--ao-text-primary/secondary/muted` | White → gray | Text hierarchy |
+| `--ao-status-healthy/warning/critical` | Green/Yellow/Red | Health indicators |
+| `--ao-glow-cyan/purple` | rgba glows | Neon glow effects |
+
+---
+
+## Project Structure
+
+```text
+AIOrbit-Control/
+├── .github/workflows/
+│   ├── check.yml                    # CI: lint + test + build
+│   └── deploy.yml                   # Deploy to Firebase
+│
+├── functions/                       # ★ Firebase Cloud Functions (Phase 2)
+│   └── src/
+│       ├── api/                     # HTTP endpoints (GA4, Pinterest, Gemini)
+│       └── cron/                    # Scheduled sync jobs
+│
+├── src/
+│   ├── lib/                         # Client-side JS (Rollup bundles)
+│   │   ├── app.js                   # Site entry point
+│   │   ├── dashboard.js             # ★ Dashboard entry point
+│   │   ├── store.js                 # Unistore state (+ dashboard state)
+│   │   └── components/              # Lit Web Components
+│   │       ├── Header/              # Existing header component
+│   │       ├── Dashboard/           # ★ KPI cards, charts, tables (Phase 1)
+│   │       ├── Agent/               # ★ Plan viewer, logs (Phase 3)
+│   │       ├── Insights/            # ★ Insight cards, SWOT (Phase 4)
+│   │       ├── Workflow/            # ★ Workflow status (Phase 3)
+│   │       └── Shared/              # ★ Status indicator, selectors
+│   │
+│   ├── scss/
+│   │   ├── _config.scss             # Gorko design token config
+│   │   ├── next.scss                # Main SCSS entry (+ ao- tokens + imports)
+│   │   ├── blocks/
+│   │   │   ├── _dashboard.scss      # ★ Dashboard shell layout
+│   │   │   ├── _kpi-card.scss       # ★ KPI card component
+│   │   │   ├── _site-health.scss    # ★ Health status card
+│   │   │   └── _chart-container.scss# ★ Chart wrapper
+│   │   └── pages/
+│   │       └── _dashboard-overview.scss # ★ Overview page styles
+│   │
+│   └── site/
+│       ├── _data/
+│       │   ├── site.js              # ★ Updated: AIOrbit branding + platforms
+│       │   └── dashboard/           # ★ Dashboard data files
+│       │       ├── sites.json       # Monitored platform configs
+│       │       ├── kpi-targets.json # KPI targets per site
+│       │       └── navigation.json  # Sidebar nav structure
+│       ├── _includes/
+│       │   ├── base.njk             # HTML shell
+│       │   ├── default.njk          # Standard page layout
+│       │   └── dashboard.njk        # ★ Dashboard layout (sidebar + topbar)
+│       └── content/en/
+│           ├── index.md             # ★ Redirects to /dashboard/
+│           └── dashboard/           # ★ All dashboard pages
+│               ├── index.md         # Overview (Feature 1)
+│               ├── sites/           # Site monitoring (Feature 2)
+│               ├── agents/          # AI agent plans (Feature 3)
+│               ├── insights/        # AI insights + compare (Features 4, 6)
+│               ├── goals/           # Goal tracking (Feature 5)
+│               ├── workflows/       # Workflow monitor (Feature 7)
+│               ├── reports/         # Reports & alerts (Feature 8)
+│               └── settings/        # Admin & settings (Feature 9)
+│
+├── .eleventy.js                     # Eleventy SSG configuration
+├── rollup.config.js                 # JS bundling (+ dashboard.js entry)
+├── gulpfile.js                      # Gulp build tasks
+├── firebase.json                    # Firebase Hosting config
+├── .firebaserc                      # Firebase project: aiorbit-control
+└── package.json                     # Dependencies
+```
+
+**Legend**: ★ = New/modified for AIOrbit Control
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js v16+ (recommended: use [nvm](https://github.com/nvm-sh/nvm))
+- Firebase CLI: `npm install -g firebase-tools`
+
+### Install
 
 ```bash
+git clone https://github.com/onmee-llc/AIOrbit-Control.git
+cd AIOrbit-Control
 npm ci
 ```
 
-### Start a local server to preview the site
+### Development
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:8080/` to see the site locally. Changes to assets will
-rebuild the site. Refresh to see your changes.
+Open `http://localhost:8080/dashboard/` to see the dashboard.
 
-### Set up build flags
+### Build
 
-Building the entire site can take a while because it's around one thousand pages.
-If you want to _massively_ speed up your build times, we suggest setting some
-build flags to ignore certain sections.
-
-- Create a `.env` file at the root of your project
-- Add the following:
-
-```text
-# Ignore ALL site content
-ELEVENTY_IGNORE=true
-
-# Only build the directories you're working on.
-# Note, this is a JSON string so you must use double quotes.
-ELEVENTY_INCLUDE=["blog", "vitals"]
+```bash
+ELEVENTY_ENV=prod npm run build
 ```
 
-## Environments 🌳
+### Deploy
 
-Set `ELEVENTY_ENV=prod` to force production builds. This is the default when
-running "stage" or "deploy". No other options for `ELEVENTY_ENV` are supported,
-although our Eleventy site config will default to 'dev' if unspecified.
-
-The production build currently requires a _lot_ of memory, to the point where
-`node` might exit with errors along the line of
-
-```sh
-FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
-
-v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, bool) [node]
+```bash
+npm run deploy
 ```
 
-The exact amount of heap space required varies from computer to computer and version
-of `node`. If you need a local production build, but run out of memory, you can
-increase the heap size by adding `--node-options '--max_old_space_size=8192'` (to
-[assign 8gb of heap space](https://stackoverflow.com/questions/48387040/how-do-i-determine-the-correct-max-old-space-size-for-node-js/48392705#48392705))
-to the [`npm` command](https://docs.npmjs.com/cli/v8/using-npm/config#node-options),
-prior to `run`. For instance:
+---
 
-```sh
-ELEVENTY_ENV=prod npm --node-options '--max_old_space_size=8192' run build
-```
+## Implementation Phases
 
-## Staging 🕺
+### Phase 0: Foundation ✅
+- [x] Project branding (site.js, README, .firebaserc)
+- [x] Dashboard design tokens (CSS custom properties `--ao-*`)
+- [x] Dashboard layout (`dashboard.njk` — sidebar + topbar + content)
+- [x] Dashboard SCSS blocks (dashboard, kpi-card, site-health, chart-container)
+- [x] All 13 page stubs created for 9 features
+- [x] Dashboard JS entry point + Rollup config
+- [x] Unistore state extended with dashboard properties
+- [x] Homepage redirect → `/dashboard/`
+- [x] CI/CD updated for new Firebase project
 
-When you send in a pull request it will be automatically staged for you. Keep an
-eye out for the netlify bot to comment on the pull request with your unique URL.
+### Phase 1: Dashboard Shell + KPIs (Next)
+- [ ] Build Lit Web Components: `<kpi-card>`, `<site-health-card>`, `<status-indicator>`
+- [ ] Chart.js integration (traffic trends, revenue charts)
+- [ ] Dashboard overview with mock data
+- [ ] Install `chart.js` + `chartjs-adapter-luxon`
 
-## Deploying the site 🚀
+### Phase 2: Data Integrations
+- [ ] Firebase Cloud Functions setup (`functions/`)
+- [ ] GA4 Data API integration
+- [ ] Pinterest API integration
+- [ ] Firestore data models + cron sync
 
-### Automatic deploys
+### Phase 3: Agent & Workflow Features
+- [ ] Agent plan CRUD (Firestore)
+- [ ] Lit WCs: plan viewer, execution log, version history
+- [ ] GitHub Actions API integration
+- [ ] Workflow status components
 
-The site will build and deploy the main branch automatically every hour,
-Mon-Fri. If you've just merged an article then it should go live at the top
-of the next hour.
+### Phase 4: AI Intelligence
+- [ ] Gemini API integration
+- [ ] AI insights, SWOT analysis
+- [ ] Cross-site comparison engine
+- [ ] Goal tracking with gauge/progress charts
 
-### Manual deploys
+### Phase 5: Reports, Alerts & Polish
+- [ ] Report generation
+- [ ] Alert/notification system
+- [ ] Settings pages (API keys, users, prompts)
+- [ ] Mobile responsiveness polish
 
-To manually deploy the site you'll need to be a member of one of these Onmee-LLC teams
+---
 
-1. Navigate to [the Cloud Build Triggers page](https://console.cloud.google.com/cloud-build/triggers?project=english-180-days-prod).
-2. Click the **RUN** button for the trigger named **Deploy**.
-3. In the side drawer that opens up, click the **RUN TRIGGER** button for the trigger for the **main** branch.
+## Color Palette
 
-*NOTE: web.dev auto deploys every hour if there is a new commit in the `main` branch. Manual deploys should only occur when a build fails or if auto deploys are disabled.*
+| Swatch | Name | Hex | Usage |
+|---|---|---|---|
+| 🟦 | Deep Navy | `#0A1428` | Primary background |
+| 🔵 | Electric Cyan | `#00F0FF` | Primary accent, active states |
+| 🟣 | Purple | `#8B5CF6` | Secondary accent, gradients |
+| 🟪 | Violet | `#A855F7` | Gradient end |
+| 🟢 | Emerald | `#10B981` | Healthy status |
+| 🟡 | Amber | `#F59E0B` | Warning status |
+| 🔴 | Red | `#EF4444` | Critical status |
 
-## Debugging 🐛
+---
 
-If you need to debug the site's build process:
+## License
 
-1. Add a `debugger` statement to `.eleventy.js`
-1. Run `npm run debug:eleventy`
-1. Go to `about://inspect` to attach to the running process.
-
-<img
-  width="295"
-  alt="The Chrome inspect page showing the inspect button"
-  src="https://user-images.githubusercontent.com/1066253/61085691-bf125a00-a3e5-11e9-9151-58bd8a50d404.png">
+Apache-2.0

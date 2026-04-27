@@ -58,6 +58,7 @@ const blogPostsDescending = require('./src/site/_collections/blog-posts-descendi
 const newsletters = require('./src/site/_collections/newsletters');
 const shows = require('./src/site/_collections/shows');
 const tags = require('./src/site/_collections/tags');
+const dashboardPages = require('./src/site/_collections/dashboard');
 
 // Filters
 const {i18n} = require('./src/site/_filters/i18n');
@@ -95,6 +96,12 @@ const {
 } = require('./src/site/_filters/is-upcoming');
 const {latestPostByTags} = require('./src/site/_filters/latest-post-by-tags');
 const {calendarLink} = require('./src/site/_filters/calendar-link');
+
+// Dashboard filters
+const formatNumber = require('./src/site/_filters/format-number');
+const formatCurrency = require('./src/site/_filters/format-currency');
+const percentChange = require('./src/site/_filters/percent-change');
+const statusColor = require('./src/site/_filters/status-color');
 
 const disableLazyLoad = require('./src/site/_transforms/disable-lazy-load');
 const {minifyHtml} = require('./src/site/_transforms/minify-html');
@@ -138,6 +145,7 @@ module.exports = function (config) {
   config.addCollection('newsletters', newsletters);
   config.addCollection('shows', shows);
   config.addCollection('tags', tags);
+  config.addCollection('dashboardPages', dashboardPages);
   // Turn collection.all into a lookup table so we can use findBySlug
   // to quickly find collection items without looping.
   config.addCollection('memoized', (collection) => {
@@ -184,6 +192,12 @@ module.exports = function (config) {
   config.addFilter('filterOutUpcoming', filterOutUpcoming);
   config.addFilter('latestPostByTags', latestPostByTags);
   config.addFilter('calendarLink', calendarLink);
+
+  // Dashboard filters
+  config.addFilter('formatNumber', formatNumber);
+  config.addFilter('formatCurrency', formatCurrency);
+  config.addFilter('percentChange', percentChange);
+  config.addFilter('statusColor', statusColor);
 
   // ----------------------------------------------------------------------------
   // SHORTCODES
